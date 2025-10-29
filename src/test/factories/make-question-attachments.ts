@@ -1,0 +1,18 @@
+import { faker } from '@faker-js/faker'
+import { UniqueEntityId } from "@/core/entities/unique-entity-id";
+import { QuestionAttachment, QuestionAttachmentProps } from '@/domain/forum/enterprise/entities/answer-attachment'
+
+
+export function makeQuestionAttachment(
+  override: Partial<QuestionAttachmentProps> = {}, 
+  id?: UniqueEntityId ) {
+  const questionAttachment = QuestionAttachment.create({
+      attachmentId: new UniqueEntityId(), 
+      questionId: new UniqueEntityId(),
+      ...override,
+    },
+    id
+  )
+  
+  return questionAttachment
+}
